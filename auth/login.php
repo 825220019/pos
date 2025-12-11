@@ -121,12 +121,12 @@ if (isset($_POST['login'])) {
           <div class="mb-4">
             <button type="submit" name="login" class="btn btn-primary btn-block">Login</button>
           </div>
+          <div class="text-center mt-3">
+            <a href="reset_password.php">Lupa Password?</a>
+          </div>
+
           <!-- /.col -->
         </form>
-
-        <p class="my-3 text-center">
-          <strong>Copyright &copy; 2025 <span class="text-info">CAngelline</span></strong>
-        </p>
       </div>
       <!-- /.card-body -->
     </div>
@@ -141,4 +141,5 @@ if (isset($_POST['login'])) {
   <!-- AdminLTE App -->
   <script src="<?= $main_url ?>asset/AdminLTE-3.2.0/dist/js/adminlte.min.js"></script>
 </body>
+
 </html>

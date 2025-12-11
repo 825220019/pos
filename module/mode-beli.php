@@ -44,8 +44,8 @@ function insertPembelian($data) {
     $cekHead = mysqli_query($koneksi, "SELECT no_beli FROM tbl_beli_head WHERE no_beli='$nobeli'");
     if (mysqli_num_rows($cekHead) == 0) {
         mysqli_query($koneksi, "
-            INSERT INTO tbl_beli_head (no_beli, tgl_beli, id_supplier, total, created_at)
-            VALUES ('$nobeli', '$tgl', '$supplier', 0, NOW())
+            INSERT INTO tbl_beli_head (no_beli, tgl_beli, id_supplier, total)
+            VALUES ('$nobeli', '$tgl', '$supplier', 0)
         ");
     }
 

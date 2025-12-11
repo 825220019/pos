@@ -44,6 +44,14 @@ function insert($post)
         exit();
     }
 
+    $stock_minimal = is_array($post['stock_minimal'])
+        ? mysqli_real_escape_string($koneksi, $post['stock_minimal'][0])
+        : mysqli_real_escape_string($koneksi, $post['stock_minimal']);
+    if ($stock_minimal < 0) {
+        echo "<script>alert('Stokck tidak boleh lebih kecil dari 0!');history.back();</script>";
+        exit();
+    }
+
     // ambil satuan terakhir (dasar)
     $satuans = array_filter($post['satuan']);
     $satuan_tertinggi = mysqli_real_escape_string($koneksi, $satuans[0]); // baris pertama
@@ -51,9 +59,9 @@ function insert($post)
 
     // tbl_barang
     $sqlBarang = "INSERT INTO tbl_barang 
-    (id_barang, nama_barang, satuan_dasar, satuan_tertinggi, stok, id_supplier, harga_beli, harga_jual, stock_minimal, created_at) 
+    (id_barang, nama_barang, satuan_dasar, satuan_tertinggi, stok, id_supplier, harga_beli, harga_jual, stock_minimal) 
     VALUES 
-    ('$id_barang', '$nama_barang', '$satuan_dasar', '$satuan_tertinggi', 0, '$supplier', '$harga_beli', '$harga_jual', '$stock_minimal', NOW())";
+    ('$id_barang', '$nama_barang', '$satuan_dasar', '$satuan_tertinggi', 0, '$supplier', '$harga_beli', '$harga_jual', '$stock_minimal')";
     mysqli_query($koneksi, $sqlBarang);
 
 
@@ -118,6 +126,13 @@ function update($post)
     }
     if ($harga_jual < 0) {
         echo "<script>alert('Harga jual tidak valid! Tidak boleh bernilai negatif.');history.back();</script>";
+        exit();
+    }
+    $stock_minimal = is_array($post['stock_minimal'])
+        ? mysqli_real_escape_string($koneksi, $post['stock_minimal'][0])
+        : mysqli_real_escape_string($koneksi, $post['stock_minimal']);
+    if ($stock_minimal < 0) {
+        echo "<script>alert('Stokck tidak boleh lebih kecil dari 0!');history.back();</script>";
         exit();
     }
     $satuans = array_filter($post['satuan']);
@@ -204,8 +219,8 @@ function syncKonversiSatuan($id_barang)
     while ($row = mysqli_fetch_assoc($satuan_turunan)) {
         $turunan = $row['satuan'];
         if ($turunan != $satuan_dasar) {
-            mysqli_query($koneksi, "INSERT INTO tbl_konversi_satuan (id_barang, satuan_dasar, satuan_turunan, created_at, updated_at)
-                VALUES ('$id_barang', '$satuan_dasar', '$turunan', NOW(), NOW())");
+            mysqli_query($koneksi, "INSERT INTO tbl_konversi_satuan (id_barang, satuan_dasar, satuan_turunan)
+                VALUES ('$id_barang', '$satuan_dasar', '$turunan')");
         }
     }
 }

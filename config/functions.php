@@ -159,4 +159,47 @@ function omzet(){
     return number_format($data['omzet'], 0, ',', '.');
 }
 
+function getTrendPenjualan() {
+    global $koneksi;
+    return getData("
+        SELECT DATE(tgl_jual) AS tanggal, SUM(total) AS total_harian
+        FROM tbl_jual_head
+        GROUP BY DATE(tgl_jual)
+        ORDER BY tanggal ASC
+        LIMIT 7
+    ");
+}
+
+function getBarangTerlaris() {
+    global $koneksi;
+
+    $sql = "
+        SELECT 
+            jd.id_barang,
+            b.nama_barang AS nama_brg,
+            b.satuan_dasar,
+
+            /* total terjual dalam satuan dasar */
+            SUM(jd.qty * s.jumlah_isi) AS total_dasar
+
+        FROM tbl_jual_detail jd
+
+        JOIN tbl_barang b 
+            ON jd.id_barang = b.id_barang
+
+        /* jumlah_isi satuan yang digunakan saat transaksi */
+        JOIN tbl_satuan s
+            ON jd.id_satuan = s.id_satuan
+
+        GROUP BY 
+            jd.id_barang,
+            b.nama_barang,
+            b.satuan_dasar
+
+        ORDER BY total_dasar DESC
+        LIMIT 5
+    ";
+
+    return getData($sql);
+}
 ?>

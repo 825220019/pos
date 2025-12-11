@@ -26,7 +26,10 @@ $pelangganNum = count($pelanggans);
 $barang = getData("SELECT * FROM tbl_barang");
 $brgNum = count($barang);
 
+$trendPenjualan = getTrendPenjualan();
+$barangTerlaris = getBarangTerlaris();
 ?>
+
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
   <!-- Content Header (Page header) -->
@@ -94,6 +97,24 @@ $brgNum = count($barang);
       </div>
       <div class="row">
         <div class="col-lg-6">
+          <div class="card card-outline card-info">
+            <div class="card-header">
+              <h5>5 Barang Terlaris</h5>
+            </div>
+            <div class="card-body">
+              <canvas id="chartBarang"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card card-outline card-success">
+            <div class="card-header text-info">
+              <h5>Omzet Penjualan</h5>
+            </div>
+            <div class="card-body text-primary">
+              <h2><span class="h4">Rp </span><?= omzet() ?></h2>
+            </div>
+          </div>
           <div class="card card-outline card-warning">
             <div class="card-header text-info">
               <h5 class="card-title">Info Stock Barang</h5>
@@ -141,13 +162,15 @@ $brgNum = count($barang);
             </table>
           </div>
         </div>
-        <div class="col-lg-6">
-          <div class="card card-outline card-success">
-            <div class="card-header text-info">
-              <h5>Omzet Penjualan</h5>
+      </div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card card-outline card-primary">
+            <div class="card-header">
+              <h5>Trend Penjualan 7 Hari Terakhir</h5>
             </div>
-            <div class="card-body text-primary">
-              <h2><span class="h4">Rp </span><?= omzet() ?></h2>
+            <div class="card-body">
+              <canvas id="chartPenjualan"></canvas>
             </div>
           </div>
         </div>
@@ -155,6 +178,44 @@ $brgNum = count($barang);
     </div>
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  // Data dari PHP
+  const labelPenjualan = <?= json_encode(array_column($trendPenjualan, 'tanggal')); ?>;
+  const dataPenjualan = <?= json_encode(array_column($trendPenjualan, 'total_harian')); ?>;
+
+  const labelBarang = <?= json_encode(array_column($barangTerlaris, 'nama_brg')); ?>;
+  const dataBarang = <?= json_encode(array_column($barangTerlaris, 'total_dasar')); ?>;
+
+  // Chart Penjualan
+  new Chart(document.getElementById('chartPenjualan'), {
+    type: 'line',
+    data: {
+      labels: labelPenjualan,
+      datasets: [{
+        label: 'Total Penjualan (Rp)',
+        data: dataPenjualan,
+        borderColor: 'blue',
+        fill: false,
+        tension: 0.3
+      }]
+    }
+  });
+
+  // Chart Barang Terlaris
+  new Chart(document.getElementById('chartBarang'), {
+    type: 'bar',
+    data: {
+      labels: labelBarang,
+      datasets: [{
+        label: 'Jumlah Terjual',
+        data: dataBarang,
+        backgroundColor: 'orange'
+      }]
+    }
+  });
+</script>
 <?php
 require "template/footer.php";
 ?>

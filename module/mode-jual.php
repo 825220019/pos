@@ -67,8 +67,8 @@ function insert($data)
     // Pastikan header penjualan ada
     $cekHead = mysqli_query($koneksi, "SELECT no_jual FROM tbl_jual_head WHERE no_jual='$nojual'");
     if (mysqli_num_rows($cekHead) == 0) {
-        mysqli_query($koneksi, "INSERT INTO tbl_jual_head (no_jual, tgl_jual, id_pelanggan, total, created_at) 
-                                VALUES ('$nojual', CURDATE(), '$idPelanggan', 0, NOW())");
+        mysqli_query($koneksi, "INSERT INTO tbl_jual_head (no_jual, tgl_jual, id_pelanggan, total) 
+                                VALUES ('$nojual', CURDATE(), '$idPelanggan', 0)");
     }
 
     // Cek apakah barang sudah pernah diinput untuk penjualan yang sama
